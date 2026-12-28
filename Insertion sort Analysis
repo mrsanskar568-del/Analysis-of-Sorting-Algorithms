@@ -1,0 +1,71 @@
+#include <bits/stdc++.h>
+using namespace std;
+using namespace chrono;
+
+void insertionSort(vector<int>& arr) {
+    int n = arr.size();
+
+    for (int i = 1; i < n; i++) {
+        int current = arr[i];
+        int prev = i - 1;
+
+        while (prev >= 0 && arr[prev] > current) {
+            arr[prev + 1] = arr[prev];
+            prev--;
+        }
+
+        arr[prev + 1] = current;
+    }
+}
+
+int main() {
+
+    srand(time(0));
+
+    int sizes[] = {
+        1000, 2000, 3000, 4000, 5000,
+        6000, 7000, 8000, 9000, 10000
+    };
+
+    int trials = 5;
+
+    cout << fixed << setprecision(3);
+
+    cout << "Input Size\tAverage TC (ms)" << endl;
+
+    for (int n : sizes) {
+
+        vector<int> original(n);
+
+        // Generate random values
+        for (int i = 0; i < n; i++) {
+            original[i] = rand() % 100000;
+        }
+
+        double totalTime = 0;
+
+        for (int t = 0; t < trials; t++) {
+
+            vector<int> arr = original;
+
+            auto start = high_resolution_clock::now();
+
+            insertionSort(arr);
+
+            auto stop = high_resolution_clock::now();
+
+            duration<double, milli> elapsed = stop - start;
+
+            totalTime += elapsed.count();
+        }
+
+        double avgTime = totalTime / trials;
+
+        cout << n << "\t\t"
+             << avgTime << endl;
+    }
+
+    cout << "\nAuxiliary Space Complexity: O(1)" << endl;
+
+    return 0;
+}
